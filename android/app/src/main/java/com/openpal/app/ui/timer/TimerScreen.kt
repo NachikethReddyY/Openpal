@@ -12,6 +12,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -376,7 +379,7 @@ fun TimerScreen() {
                         when (mode) {
                             0 -> {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                    CircleIconButton(androidx.compose.material.icons.Icons.Filled.Remove, size = 58.dp) {
+                                    CircleIconButton(Icons.Filled.Remove, size = 58.dp) {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         val m = s.timerMinutes; val n = if (m <= 30) m - 5 else m - 15
                                         Store.update { it.copy(timerMinutes = n.coerceIn(5, 240)) }
@@ -384,7 +387,7 @@ fun TimerScreen() {
                                     Box(Modifier.height(58.dp).width(130.dp).clip(RoundedCornerShape(50)).background(Color(0xFF1C1C1C)), contentAlignment = Alignment.Center) {
                                         Text(fmtMinutes(s.timerMinutes), color = OP.Text, fontSize = 22.sp, fontWeight = FontWeight.Medium)
                                     }
-                                    CircleIconButton(androidx.compose.material.icons.Icons.Filled.Add, size = 58.dp) {
+                                    CircleIconButton(Icons.Filled.Add, size = 58.dp) {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         val m = s.timerMinutes; val n = if (m < 30) m + 5 else m + 15
                                         Store.update { it.copy(timerMinutes = n.coerceIn(5, 240)) }
