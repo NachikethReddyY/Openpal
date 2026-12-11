@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
@@ -261,7 +262,7 @@ fun FlameIcon(width: Dp, modifier: Modifier = Modifier, active: Boolean = true) 
             )
             val iw = w * 0.5f; val ih = h * 0.55f
             scale(1f, 1f, pivot = Offset(w / 2, h)) {
-                androidx.compose.ui.graphics.drawscope.translate(w * 0.25f, h * 0.43f) {
+                translate(w * 0.25f, h * 0.43f) {
                     drawPath(
                         flamePath(iw, ih),
                         Brush.verticalGradient(

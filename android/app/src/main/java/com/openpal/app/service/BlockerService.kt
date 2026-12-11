@@ -55,7 +55,9 @@ class BlockerService : AccessibilityService() {
                 if (pkg in GUARDED && guardSettings()) return
                 val changed = pkg != currentPkg
                 if (BlockEngine.isLauncherOrSafe(pkg, packageName)) {
-                    if (pkg != packageName) currentPkg = pkg
+                    // Our own BlockActivity sits on top of the blocked app: keep tracking that app.
+                    val isBlockScreen = pkg == packageName && event.className?.toString()?.contains("BlockActivity") == true
+                    if (!isBlockScreen) currentPkg = pkg
                     return
                 }
                 currentPkg = pkg

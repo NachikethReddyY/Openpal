@@ -1,5 +1,6 @@
 package com.openpal.app.ui.apps
 
+import androidx.compose.material.icons.filled.Pause
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -135,7 +136,13 @@ fun RuleCard(
             if (rule.paused) Box(
                 Modifier.align(Alignment.Center).clip(RoundedCornerShape(50)).background(Color(0xFF2A2A2A))
                     .padding(horizontal = 18.dp, vertical = 10.dp),
-            ) { Text("⏸ Paused", color = OP.Text, style = MaterialTheme.typography.labelLarge) }
+            ) {
+                androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Pause, null, tint = OP.Text, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.size(6.dp))
+                    Text("Paused", color = OP.Text, style = MaterialTheme.typography.labelLarge)
+                }
+            }
         }
         DropdownMenu(menu, { menu = false }, containerColor = Color(0xFF222222)) {
             DropdownMenuItem(

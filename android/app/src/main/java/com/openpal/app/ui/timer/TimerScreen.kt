@@ -1,5 +1,8 @@
 package com.openpal.app.ui.timer
 
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -319,9 +322,12 @@ private fun ArtCard(art: DrawScope.(Float) -> Unit, title: String, sub: String?,
             Spacer(Modifier.height(28.dp))
             Text(title, color = Color.White, fontSize = titleSize.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, lineHeight = (titleSize + 4).sp)
             if (sub != null) Text(sub, color = Color(0xCCFFFFFF), fontSize = 15.sp, textAlign = TextAlign.Center)
+            if (line.isNotEmpty()) androidx.compose.foundation.layout.Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Timer, null, tint = Color(0xDDFFFFFF), modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(line.removePrefix("⏱ "), color = Color(0xDDFFFFFF), fontSize = 16.sp)
+            }
             Spacer(Modifier.weight(1f))
-            Text(line, color = Color(0xDDFFFFFF), fontSize = 16.sp)
-            Spacer(Modifier.height(12.dp))
             GlassPill(pill, onStart)
         }
     }
@@ -394,10 +400,11 @@ fun TimerScreen() {
                                     }
                                 }
                                 VSpace(16.dp)
-                                PrimaryButton("▶  Start") { start(s.timerMinutes, false, "Timer", s.timerBlockApps) }
+                                PrimaryButton("Start", icon = androidx.compose.material.icons.Icons.Filled.PlayArrow) { start(s.timerMinutes, false, "Timer", s.timerBlockApps) }
                                 VSpace(14.dp)
                                 Chip(
-                                    "🛡  Block apps   " + if (s.timerBlockApps) "Yes" else "No",
+                                    icon = androidx.compose.material.icons.Icons.Filled.Shield,
+                                    text = "Block apps   " + if (s.timerBlockApps) "Yes" else "No",
                                     onClick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); Store.update { it.copy(timerBlockApps = !it.timerBlockApps) } },
                                 )
                             }
@@ -413,7 +420,7 @@ fun TimerScreen() {
                                 }
                             }
                             else -> {
-                                Text("Done 🎉", color = OP.Text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
+                                Text("Done", color = OP.Text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
                                 Text("+1 to your streak", color = OP.Mint, fontSize = 16.sp)
                                 VSpace(14.dp)
                                 PrimaryButton("Nice") { done = false }

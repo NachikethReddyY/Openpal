@@ -1,5 +1,6 @@
 package com.openpal.app.ui.apps
 
+import androidx.compose.material.icons.filled.Lock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -112,7 +113,11 @@ fun MyAppsScreen() {
                 AppsPage.MAIN -> Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = BottomBarHeight)) {
                     Text("Apps", style = MaterialTheme.typography.displayMedium.copy(fontSize = 44.sp), color = OP.Text, modifier = Modifier.padding(start = 24.dp, top = 24.dp, bottom = 20.dp))
 
-                    SectionTitle("🔒 Blocked")
+                    androidx.compose.foundation.layout.Row(Modifier.padding(start = 24.dp), verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Lock, null, tint = OP.Text, modifier = Modifier.size(22.dp))
+                        Spacer(Modifier.width(10.dp))
+                        Text("Blocked", style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp), color = OP.Text)
+                    }
                     Spacer(Modifier.height(14.dp))
                     BlockedRow(blocked)
 
