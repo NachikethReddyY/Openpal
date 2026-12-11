@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">OpenPal</string>
+    <string name="accessibility_desc">OpenPal uses this to see which app is open so it can block distracting apps and websites during your focus sessions and rules. Nothing leaves your phone.</string>
+</resources>
