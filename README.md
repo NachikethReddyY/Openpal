@@ -22,7 +22,11 @@ Everything that is "PRO" in other blockers (Hard mode, allow-only lists, unlimit
 - An **Accessibility Service** (`service/BlockerService.kt`) watches which app is in the foreground. It also reads the address bar of Chrome, Firefox, Brave, Edge, Samsung Internet and similar browsers for website blocking. When `engine/BlockEngine.kt` decides an app or site is blocked, it shows `BlockActivity`.
 - **Usage Access** (`UsageStatsManager`) supplies screen time and time-limit rules.
 
-## Build and install
+## Install
+
+The quickest way is the prebuilt APK at `releases/OpenPal-1.0.apk`. Copy it to your phone and open it to sideload. UI screenshots rendered from the real Compose code are in `design/android-screens/`.
+
+## Build from source
 
 ```bash
 cd android
